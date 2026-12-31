@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Astra Make-Up — Espace Conseillères</title>
+  <style>
+    :root {
+      --pink: #E6007E;
+      --pink-dark: #B80063;
+      --pink-soft: #FFF0F5;
+      --pink-border: #FAD1E6;
+      --gold: #D4AF37;
+      --text: #2B2129;
+      --muted: #766672;
+      --bg: #FFF7FA;
+      --card: #FFFFFF;
+      --radius: 18px;
+      --shadow: 0 8px 24px rgba(230, 0, 126, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 86px;
+      min-height: 100vh;
+    }
+    .app { max-width: 480px; margin: 0 auto; padding: 18px 16px 24px; }
+    header {
+      background: linear-gradient(135deg, var(--pink) 0%, #FF4FA3 100%);
+      color: #fff;
+      border-radius: 24px;
+      padding: 20px 18px;
+      box-shadow: 0 10px 26px rgba(230, 0, 126, 0.25);
+      margin-bottom: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+    header::after {
+      content: "";
+      position: absolute;
+      width: 140px; height: 140px;
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 50%;
+      top: -45px; right: -35px;
+    }
+    .brand {
+      font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;
+      font-weight: 700; opacity: 0.92; display: inline-flex; align-items: center; gap: 6px; margin-bottom: 8px;
+    }
+    .brand-dot { width: 8px; height: 8px; background: var(--gold); border-radius: 50%; display: inline-block; }
+    header h1 { font-size: 22px; font-weight: 800; line-height: 1.2; margin-bottom: 4px; }
+    .date-label { font-size: 13px; opacity: 0.92; text-transform: capitalize; }
+    .card {
+      background: var(--card); border: 1px solid var(--pink-border);
+      border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); margin-bottom: 16px;
+    }
+    .card-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+    .card-title { font-size: 15px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+    .badge { background: var(--pink-soft); color: var(--pink-dark); font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px; }
+    .mindset-box {
+      background: var(--pink-soft); border-left: 4px solid var(--pink);
+      border-radius: 12px; padding: 14px; font-size: 14px; line-height: 1.5; font-style: italic;
+    }
+    .progress-wrap { margin-bottom: 12px; }
+    .progress-meta { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); font-weight: 600; margin-bottom: 6px; }
+    .progress-bar { width: 100%; height: 8px; background: var(--pink-soft); border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--pink), #FF5EA8); transition: width 0.25s ease; }
+    .task-item { display: flex; align-items: center; gap: 10px; padding: 10px 8px; border-bottom: 1px solid #F7E8EF; cursor: pointer; }
+    .task-item:last-child { border-bottom: none; }
+    .task-check {
+      width: 22px; height: 22px; border-radius: 7px; border: 2px solid var(--pink-border);
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; background: #fff; color: #fff; font-size: 13px; font-weight: 800;
+    }
+    .task-item.done .task-check { background: var(--pink); border-color: var(--pink); }
+    .task-item.done .task-text { text-decoration: line-through; color: var(--muted); }
+    .task-text { font-size: 14px; line-height: 1.35; }
+    .search-input {
+      width: 100%; padding: 11px 12px; border: 1px solid var(--pink-border);
+      border-radius: 12px; font-size: 14px; margin-bottom: 10px; outline: none;
+    }
+    .chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px; }
+    .chip {
+      border: 1px solid var(--pink-border); background: #fff; color: var(--muted);
+      padding: 7px 13px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap; cursor: pointer;
+    }
+    .chip.active { background: var(--pink); color: #fff; border-color: var(--pink); }
+    .resource-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 12px; background: #fff; border: 1px solid var(--pink-border);
+      border-radius: 14px; margin-bottom: 10px; text-decoration: none; color: inherit;
+    }
+    .resource-info { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .resource-thumb {
+      width: 46px; height: 46px; border-radius: 12px; object-fit: cover;
+      background: var(--pink-soft); color: var(--pink); display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0;
+    }
+    .resource-title { font-size: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .resource-cat { font-size: 12px; color: var(--muted); }
+    .resource-arrow { color: var(--pink); font-weight: 800; font-size: 16px; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    nav {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(10px);
+      border-top: 1px solid var(--pink-border); display: flex; justify-content: space-around;
+      padding: 8px 0 calc(10px + env(safe-area-inset-bottom)); z-index: 50;
+    }
+    .nav-btn { background: none; border: none; color: var(--muted); font-size: 11px; font-weight: 700; display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; padding: 4px 24px; }
+    .nav-btn .ico { font-size: 19px; }
+    .nav-btn.active { color: var(--pink); }
+    .empty { text-align: center; color: var(--muted); font-size: 13px; padding: 14px 8px; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="brand"><span class="brand-dot"></span> ASTRA MAKE-UP • ESPACE CONSEILLÈRES</div>
+      <h1>Bonjour ! Prête à rayonner ?</h1>
+      <div class="date-label" id="todayDate"></div>
+    </header>
+
+    <section id="tab-home" class="tab-panel active">
+      <div class="card">
+        <div class="card-header"><div class="card-title">✨ Mindset du matin</div></div>
+        <div class="mindset-box" id="mindsetDisplay"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">🚀 Liste de démarrage de la journée</div>
+          <button class="chip" onclick="resetTasks()">↺ Reset</button>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-meta">
+            <span id="progressCount">0 / 0 terminée</span>
+            <span id="progressPct">0%</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+        </div>
+        <div id="homeTaskList"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">🔥 Derniers ajouts</div>
+          <span class="badge">Nouveautés</span>
+        </div>
+        <div id="recentResources"></div>
+      </div>
+    </section>
+
+    <section id="tab-resources" class="tab-panel">
+      <div class="card">
+        <div class="card-header"><div class="card-title">📚 Toutes les ressources</div></div>
+        <input type="text" class="search-input" id="searchInput" placeholder="Rechercher une vidéo, photo, formation..." oninput="renderResources()" />
+        <div class="chips" id="categoryChips"></div>
+        <div id="resourceList"></div>
+      </div>
+    </section>
+  </div>
+
+  <nav>
+    <button class="nav-btn active" data-tab="home" onclick="switchTab('home')"><span class="ico">🏠</span><span>Accueil</span></button>
+    <button class="nav-btn" data-tab="resources" onclick="switchTab('resources')"><span class="ico">📚</span><span>Ressources</span></button>
+  </nav>
+
+  <script>
+    // Coller ici tes liens CSV "Publier sur le web" Google Sheets (laisser "" pour garder les données par défaut)
+    const SHEET_MINDSET_CSV = "";
+    const SHEET_RESOURCES_CSV = "";
+    const SHEET_TASKS_CSV = "";
+
+    const STORAGE_KEY = "astra_makeup_tasks_v1";
+    const CATEGORIES = ["Toutes", "Vidéos", "Photos", "Formations", "Documents"];
+    const CAT_ICONS = { "Vidéos": "🎬", "Photos": "📸", "Formations": "🎓", "Documents": "📄" };
+
+    let state = {
+      mindset: "Chaque échange est une occasion de faire briller Astra Make-Up. Souris, ose partager ton coup de cœur produit et passe une journée lumineuse !",
+      tasks: [
+        { id: 1, text: "Publier 1 story ou 1 reel produit du jour", done: false },
+        { id: 2, text: "Envoyer 3 messages de suivi à mes clientes", done: false },
+        { id: 3, text: "Regarder la vidéo formation de la semaine", done: false }
+      ],
+      resources: [
+        { title: "Vidéo de bienvenue Astra Make-Up", category: "Vidéos", url: "https://example.com", photo: "" },
+        { title: "Banque photos & visuels réseaux", category: "Photos", url: "https://example.com", photo: "" },
+        { title: "Catalogue & tarifs PDF", category: "Documents", url: "https://example.com", photo: "" }
+      ]
+    };
+
+    let activeCategory = "Toutes";
+
+    function escapeHtml(str) {
+      return String(str || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+    }
+
+    function parseCsv(text) {
+      const rows = [];
+      let row = [], cur = "", inQuotes = false;
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i], next = text[i + 1];
+        if (ch === '"' && inQuotes && next === '"') { cur += '"'; i++; }
+        else if (ch === '"') { inQuotes = !inQuotes; }
+        else if (ch === "," && !inQuotes) { row.push(cur.trim()); cur = ""; }
+        else if ((ch === "\n" || ch === "\r") && !inQuotes) {
+          if (ch === "\r" && next === "\n") i++;
+          row.push(cur.trim());
+          if (row.some(Boolean)) rows.push(row);
+          row = []; cur = "";
+        } else { cur += ch; }
+      }
+      if (cur.length || row.length) { row.push(cur.trim()); rows.push(row); }
+      return rows;
+    }
+
+    function loadDoneMap() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch { return {}; }
+    }
+
+    function saveDoneMap(map) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(map)); } catch {}
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+      document.getElementById("tab-" + tab).classList.add("active");
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+    }
+
+    function resourceCardHtml(r) {
+      const safeUrl = /^https?:\/\//i.test(r.url || "") ? r.url : "#";
+      const safePhoto = /^https?:\/\//i.test(r.photo || "") ? r.photo : "";
+      const thumb = safePhoto
+        ? `<img class="resource-thumb" src="${escapeHtml(safePhoto)}" alt="" />`
+        : `<div class="resource-thumb">${CAT_ICONS[r.category] || "🔗"}</div>`;
+      return `
+        <a class="resource-item" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer">
+          <div class="resource-info">
+            ${thumb}
+            <div style="min-width:0;">
+              <div class="resource-title">${escapeHtml(r.title)}</div>
+              <div class="resource-cat">${escapeHtml(r.category || "Ressource")}</div>
+            </div>
+          </div>
+          <span class="resource-arrow">→</span>
+        </a>
+      `;
+    }
+
+    function renderHome() {
+      document.getElementById("mindsetDisplay").textContent = state.mindset;
+      const total = state.tasks.length;
+      const done = state.tasks.filter(t => t.done).length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      document.getElementById("progressCount").textContent = `${done} / ${total} terminée${done > 1 ? "s" : ""}`;
+      document.getElementById("progressPct").textContent = `${pct}%`;
+      document.getElementById("progressFill").style.width = `${pct}%`;
+
+      document.getElementById("homeTaskList").innerHTML = total
+        ? state.tasks.map(t => `
+            <div class="task-item ${t.done ? "done" : ""}" onclick="toggleTask(${t.id})">
+              <span class="task-check">${t.done ? "✓" : ""}</span>
+              <span class="task-text">${escapeHtml(t.text)}</span>
+            </div>
+          `).join("")
+        : `<div class="empty">Aucune tâche aujourd'hui.</div>`;
+
+      const recent = state.resources.slice(0, 3);
+      document.getElementById("recentResources").innerHTML = recent.length
+        ? recent.map(resourceCardHtml).join("")
+        : `<div class="empty">Aucune ressource pour l'instant.</div>`;
+    }
+
+    function renderCategories() {
+      document.getElementById("categoryChips").innerHTML = CATEGORIES.map(cat =>
+        `<button class="chip ${activeCategory === cat ? "active" : ""}" onclick="setCategory('${cat}')">${cat}</button>`
+      ).join("");
+    }
+
+    function setCategory(cat) { activeCategory = cat; renderCategories(); renderResources(); }
+
+    function renderResources() {
+      const q = (document.getElementById("searchInput").value || "").toLowerCase().trim();
+      const filtered = state.resources.filter(r => {
+        const matchCat = activeCategory === "Toutes" || r.category === activeCategory;
+        const matchQ = !q || (r.title || "").toLowerCase().includes(q) || (r.category || "").toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+      document.getElementById("resourceList").innerHTML = filtered.length
+        ? filtered.map(resourceCardHtml).join("")
+        : `<div class="empty">Aucune ressource trouvée.</div>`;
+    }
+
+    function toggleTask(id) {
+      const doneMap = loadDoneMap();
+      state.tasks = state.tasks.map(t => {
+        if (t.id !== id) return t;
+        const next = !t.done;
+        doneMap[t.text] = next;
+        return { ...t, done: next };
+      });
+      saveDoneMap(doneMap);
+      renderHome();
+    }
+
+    function resetTasks() {
+      saveDoneMap({});
+      state.tasks = state.tasks.map(t => ({ ...t, done: false }));
+      renderHome();
+    }
+
+    async function syncSheets() {
+      const doneMap = loadDoneMap();
+      state.tasks = state.tasks.map(t => ({ ...t, done: Boolean(doneMap[t.text]) }));
+
+      if (SHEET_MINDSET_CSV) {
+        try {
+          const rows = parseCsv(await (await fetch(SHEET_MINDSET_CSV, { cache: "no-store" })).text());
+          if (rows[0] && rows[0][0]) state.mindset = rows[0][0];
+        } catch {}
+      }
+      if (SHEET_TASKS_CSV) {
+        try {
+          const rows = parseCsv(await (await fetch(SHEET_TASKS_CSV, { cache: "no-store" })).text());
+          const list = rows.slice(1).map((r, i) => ({ id: i + 1, text: r[0] || "", done: Boolean(doneMap[r[0] || ""]) })).filter(t => t.text);
+          if (list.length) state.tasks = list;
+        } catch {}
+      }
+      if (SHEET_RESOURCES_CSV) {
+        try {
+          const rows = parseCsv(await (await fetch(SHEET_RESOURCES_CSV, { cache: "no-store" })).text());
+          const list = rows.slice(1).map(r => ({ title: r[0] || "", category: r[1] || "Documents", url: r[2] || "", photo: r[3] || "" })).filter(r => r.title && r.url);
+          if (list.length) state.resources = list;
+        } catch {}
+      }
+      renderHome();
+      renderResources();
+    }
+
+    document.getElementById("todayDate").textContent = new Date().toLocaleDateString("fr-FR", {
+      weekday: "long", day: "numeric", month: "long", year: "numeric"
+    });
+    renderCategories();
+    renderHome();
+    renderResources();
+    syncSheets();
+  </script>
+</body>
+</html>
