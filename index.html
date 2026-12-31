@@ -6,789 +6,118 @@
   <title>Astra Make-Up — Espace Conseillères</title>
   <style>
     :root {
-      --pink: #E6007E;
-      --pink-dark: #B80063;
-      --pink-soft: #FFF0F5;
-      --pink-border: #FAD1E6;
-      --gold: #D4AF37;
-      --text: #2B2129;
-      --muted: #766672;
-      --bg: #FFF7FA;
-      --card: #FFFFFF;
-      --radius: 18px;
-      --shadow: 0 8px 24px rgba(230, 0, 126, 0.08);
+      --pink: #E6007E; --pink-dark: #B80063; --pink-soft: #FFF0F5; --pink-border: #FAD1E6;
+      --gold: #D4AF37; --text: #2B2129; --muted: #766672; --bg: #FFF7FA; --card: #FFFFFF;
+      --radius: 18px; --shadow: 0 8px 24px rgba(230, 0, 126, 0.08);
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      padding-bottom: 92px;
-      min-height: 100vh;
-    }
-
-    .app {
-      max-width: 480px;
-      margin: 0 auto;
-      padding: 18px 16px 24px;
-    }
-
-    header {
-      background: linear-gradient(135deg, var(--pink) 0%, #FF4FA3 100%);
-      color: #fff;
-      border-radius: 24px;
-      padding: 20px 18px;
-      box-shadow: 0 10px 26px rgba(230, 0, 126, 0.25);
-      margin-bottom: 18px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    header::after {
-      content: "";
-      position: absolute;
-      width: 140px;
-      height: 140px;
-      background: rgba(255, 255, 255, 0.14);
-      border-radius: 50%;
-      top: -45px;
-      right: -35px;
-    }
-
-    .brand {
-      font-size: 11px;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      font-weight: 700;
-      opacity: 0.92;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      margin-bottom: 8px;
-    }
-
-    .brand-dot {
-      width: 8px;
-      height: 8px;
-      background: var(--gold);
-      border-radius: 50%;
-      display: inline-block;
-    }
-
-    header h1 {
-      font-size: 22px;
-      font-weight: 800;
-      line-height: 1.2;
-      margin-bottom: 4px;
-    }
-
-    .date-label {
-      font-size: 13px;
-      opacity: 0.92;
-      text-transform: capitalize;
-    }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--pink-border);
-      border-radius: var(--radius);
-      padding: 16px;
-      box-shadow: var(--shadow);
-      margin-bottom: 16px;
-    }
-
-    .card-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
-    .card-title {
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--text);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .badge {
-      background: var(--pink-soft);
-      color: var(--pink-dark);
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 9px;
-      border-radius: 999px;
-    }
-
-    .mindset-box {
-      background: var(--pink-soft);
-      border-left: 4px solid var(--pink);
-      border-radius: 12px;
-      padding: 14px;
-      font-size: 14px;
-      line-height: 1.5;
-      color: var(--text);
-      font-style: italic;
-    }
-
-    .icon-btn {
-      background: var(--pink-soft);
-      color: var(--pink);
-      border: none;
-      border-radius: 10px;
-      padding: 6px 10px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .progress-wrap {
-      margin-bottom: 12px;
-    }
-
-    .progress-meta {
-      display: flex;
-      justify-content: space-between;
-      font-size: 12px;
-      color: var(--muted);
-      font-weight: 600;
-      margin-bottom: 6px;
-    }
-
-    .progress-bar {
-      width: 100%;
-      height: 8px;
-      background: var(--pink-soft);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--pink), #FF5EA8);
-      border-radius: 999px;
-      transition: width 0.25s ease;
-    }
-
-    .task-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 8px;
-      border-bottom: 1px solid #F7E8EF;
-      cursor: pointer;
-      user-select: none;
-    }
-
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); padding-bottom: 86px; min-height: 100vh; }
+    .app { max-width: 480px; margin: 0 auto; padding: 18px 16px 24px; }
+    header { background: linear-gradient(135deg, var(--pink) 0%, #FF4FA3 100%); color: #fff; border-radius: 24px; padding: 20px 18px; box-shadow: 0 10px 26px rgba(230, 0, 126, 0.25); margin-bottom: 18px; }
+    .brand { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; margin-bottom: 8px; }
+    .brand-dot { width: 8px; height: 8px; background: var(--gold); border-radius: 50%; }
+    header h1 { font-size: 22px; font-weight: 800; margin-bottom: 4px; }
+    .date-label { font-size: 13px; opacity: 0.95; text-transform: capitalize; }
+    .card { background: var(--card); border: 1px solid var(--pink-border); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); margin-bottom: 16px; }
+    .card-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+    .card-title { font-size: 15px; font-weight: 800; }
+    .mindset-box { background: var(--pink-soft); border-left: 4px solid var(--pink); border-radius: 12px; padding: 14px; font-size: 14px; line-height: 1.5; font-style: italic; }
+    .task-item { display: flex; align-items: center; gap: 10px; padding: 10px 6px; border-bottom: 1px solid #F7E8EF; cursor: pointer; }
     .task-item:last-child { border-bottom: none; }
-
-    .task-check {
-      width: 22px;
-      height: 22px;
-      border-radius: 7px;
-      border: 2px solid var(--pink-border);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      background: #fff;
-      color: #fff;
-      font-size: 13px;
-      font-weight: 800;
-      transition: all 0.15s ease;
-    }
-
-    .task-item.done .task-check {
-      background: var(--pink);
-      border-color: var(--pink);
-    }
-
-    .task-text {
-      font-size: 14px;
-      line-height: 1.35;
-      color: var(--text);
-    }
-
-    .task-item.done .task-text {
-      text-decoration: line-through;
-      color: var(--muted);
-    }
-
-    .search-input, .input, select, textarea {
-      width: 100%;
-      padding: 11px 12px;
-      border: 1px solid var(--pink-border);
-      border-radius: 12px;
-      font-size: 14px;
-      font-family: inherit;
-      color: var(--text);
-      background: #fff;
-      outline: none;
-      margin-bottom: 10px;
-    }
-
-    .search-input:focus, .input:focus, select:focus, textarea:focus {
-      border-color: var(--pink);
-      box-shadow: 0 0 0 3px rgba(230, 0, 126, 0.12);
-    }
-
-    .chips {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 6px;
-      margin-bottom: 12px;
-    }
-
-    .chip {
-      border: 1px solid var(--pink-border);
-      background: #fff;
-      color: var(--muted);
-      padding: 7px 13px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      white-space: nowrap;
-      cursor: pointer;
-    }
-
-    .chip.active {
-      background: var(--pink);
-      color: #fff;
-      border-color: var(--pink);
-    }
-
-    .resource-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 12px;
-      background: #fff;
-      border: 1px solid var(--pink-border);
-      border-radius: 14px;
-      margin-bottom: 10px;
-      text-decoration: none;
-      color: inherit;
-    }
-
-    .resource-info {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-
-    .resource-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      background: var(--pink-soft);
-      color: var(--pink);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 18px;
-      flex-shrink: 0;
-    }
-
-    .resource-title {
-      font-size: 14px;
-      font-weight: 700;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .resource-cat {
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .resource-arrow {
-      color: var(--pink);
-      font-weight: 800;
-      font-size: 16px;
-      flex-shrink: 0;
-    }
-
-    .btn-primary {
-      width: 100%;
-      background: var(--pink);
-      color: #fff;
-      border: none;
-      border-radius: 12px;
-      padding: 12px 14px;
-      font-size: 14px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .btn-primary:active { transform: scale(0.99); }
-
-    .manage-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 10px 0;
-      border-bottom: 1px solid #F7E8EF;
-      font-size: 13px;
-    }
-
-    .manage-row:last-child { border-bottom: none; }
-
-    .btn-del {
-      background: #FFE5EE;
-      color: #C2004E;
-      border: none;
-      border-radius: 8px;
-      padding: 5px 9px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
+    .task-check { width: 22px; height: 22px; border-radius: 7px; border: 2px solid var(--pink-border); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; color: #fff; font-weight: 800; }
+    .task-item.done .task-check { background: var(--pink); border-color: var(--pink); }
+    .task-item.done .task-text { text-decoration: line-through; color: var(--muted); }
+    .search-input { width: 100%; padding: 11px 12px; border: 1px solid var(--pink-border); border-radius: 12px; font-size: 14px; margin-bottom: 12px; }
+    .resource-item { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px; border: 1px solid var(--pink-border); border-radius: 14px; margin-bottom: 10px; text-decoration: none; color: inherit; }
+    .resource-title { font-size: 14px; font-weight: 700; }
+    .resource-cat { font-size: 12px; color: var(--muted); }
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
-
-    nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(10px);
-      border-top: 1px solid var(--pink-border);
-      display: flex;
-      justify-content: space-around;
-      padding: 8px 0 calc(10px + env(safe-area-inset-bottom));
-      z-index: 50;
-    }
-
-    .nav-btn {
-      background: none;
-      border: none;
-      color: var(--muted);
-      font-size: 11px;
-      font-weight: 700;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-      cursor: pointer;
-      padding: 4px 16px;
-    }
-
-    .nav-btn .ico { font-size: 19px; }
-
+    nav { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid var(--pink-border); display: flex; justify-content: space-around; padding: 10px 0; }
+    .nav-btn { background: none; border: none; color: var(--muted); font-size: 12px; font-weight: 700; cursor: pointer; padding: 4px 24px; }
     .nav-btn.active { color: var(--pink); }
-
-    .empty {
-      text-align: center;
-      color: var(--muted);
-      font-size: 13px;
-      padding: 14px 8px;
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 84px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: var(--text);
-      color: #fff;
-      padding: 9px 16px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease;
-      z-index: 60;
-    }
-
-    .toast.show { opacity: 1; }
   </style>
 </head>
 <body>
   <div class="app">
     <header>
-      <div class="brand"><span class="brand-dot"></span> ASTRA MAKE-UP • ESPACE CONSEILLÈRES</div>
+      <div class="brand"><span class="brand-dot"></span> ASTRA MAKE-UP</div>
       <h1>Bonjour ! Prête à rayonner ?</h1>
       <div class="date-label" id="todayDate"></div>
     </header>
 
-    <!-- ONGLET ACCUEIL -->
     <section id="tab-home" class="tab-panel active">
       <div class="card">
-        <div class="card-header">
-          <div class="card-title">✨ Mindset du matin</div>
-          <button class="icon-btn" onclick="switchTab('manage')">Modifier</button>
-        </div>
-        <div class="mindset-box" id="mindsetDisplay"></div>
+        <div class="card-header"><div class="card-title">✨ Mindset du matin</div></div>
+        <div class="mindset-box" id="mindsetText">Chaque échange est une occasion de faire briller Astra Make-Up.</div>
       </div>
-
       <div class="card">
-        <div class="card-header">
-          <div class="card-title">🚀 Liste de démarrage de la journée</div>
-          <button class="icon-btn" onclick="resetTasks()">↺ Reset</button>
-        </div>
-        <div class="progress-wrap">
-          <div class="progress-meta">
-            <span id="progressCount">0 / 0 terminée</span>
-            <span id="progressPct">0%</span>
-          </div>
-          <div class="progress-bar">
-            <div class="progress-fill" id="progressFill"></div>
-          </div>
-        </div>
-        <div id="homeTaskList"></div>
-      </div>
-
-      <div class="card">
-        <div class="card-header">
-          <div class="card-title">🔥 Derniers ajouts</div>
-          <span class="badge">Nouveautés</span>
-        </div>
-        <div id="recentResources"></div>
+        <div class="card-header"><div class="card-title">🚀 Tâches du jour</div></div>
+        <div id="taskList"></div>
       </div>
     </section>
 
-    <!-- ONGLET RESSOURCES -->
     <section id="tab-resources" class="tab-panel">
       <div class="card">
-        <div class="card-header">
-          <div class="card-title">📚 Toutes les ressources</div>
-        </div>
-        <input type="text" class="search-input" id="searchInput" placeholder="Rechercher une vidéo, photo, formation..." oninput="renderResources()" />
-        <div class="chips" id="categoryChips"></div>
+        <div class="card-header"><div class="card-title">📚 Ressources</div></div>
+        <input type="text" class="search-input" id="searchInput" placeholder="Rechercher..." oninput="renderResources()" />
         <div id="resourceList"></div>
-      </div>
-    </section>
-
-    <!-- ONGLET GÉRER -->
-    <section id="tab-manage" class="tab-panel">
-      <div class="card">
-        <div class="card-header">
-          <div class="card-title">✍️ Modifier le Mindset du matin</div>
-        </div>
-        <textarea id="mindsetInput" rows="3" placeholder="Écris ton message inspirant du jour..."></textarea>
-        <button class="btn-primary" onclick="saveMindset()">Enregistrer le Mindset</button>
-      </div>
-
-      <div class="card">
-        <div class="card-header">
-          <div class="card-title">✅ Gérer la liste de démarrage</div>
-        </div>
-        <input type="text" class="input" id="newTaskInput" placeholder="Ex : Publier 1 story avec le produit du jour" />
-        <button class="btn-primary" onclick="addTask()">Ajouter une tâche</button>
-        <div id="manageTaskList" style="margin-top:12px;"></div>
-      </div>
-
-      <div class="card">
-        <div class="card-header">
-          <div class="card-title">🔗 Ajouter un lien / ressource</div>
-        </div>
-        <input type="text" class="input" id="resTitleInput" placeholder="Titre (ex : Tuto teint lumineux)" />
-        <select id="resCatInput">
-          <option value="Vidéos">🎬 Vidéos</option>
-          <option value="Photos">📸 Photos</option>
-          <option value="Formations">🎓 Formations</option>
-          <option value="Documents">📄 Documents</option>
-        </select>
-        <input type="url" class="input" id="resUrlInput" placeholder="https://..." />
-        <button class="btn-primary" onclick="addResource()">Ajouter la ressource</button>
-        <div id="manageResourceList" style="margin-top:12px;"></div>
       </div>
     </section>
   </div>
 
   <nav>
-    <button class="nav-btn active" data-tab="home" onclick="switchTab('home')">
-      <span class="ico">🏠</span><span>Accueil</span>
-    </button>
-    <button class="nav-btn" data-tab="resources" onclick="switchTab('resources')">
-      <span class="ico">📚</span><span>Ressources</span>
-    </button>
-    <button class="nav-btn" data-tab="manage" onclick="switchTab('manage')">
-      <span class="ico">⚙️</span><span>Gérer</span>
-    </button>
+    <button class="nav-btn active" data-tab="home" onclick="switchTab('home')">🏠 Accueil</button>
+    <button class="nav-btn" data-tab="resources" onclick="switchTab('resources')">📚 Ressources</button>
   </nav>
 
-  <div class="toast" id="toast"></div>
-
   <script>
-    const STORAGE_KEY = "astra_makeup_app_v1";
+    const TASKS = [
+      "Publier 1 story ou 1 reel produit du jour",
+      "Envoyer 3 messages de suivi à mes clientes",
+      "Regarder la vidéo formation de la semaine"
+    ];
+    const RESOURCES = [
+      { title: "Vidéo de bienvenue Astra Make-Up", cat: "Vidéos", url: "https://example.com" },
+      { title: "Banque photos & visuels", cat: "Photos", url: "https://example.com" },
+      { title: "Catalogue PDF", cat: "Documents", url: "https://example.com" }
+    ];
+    const KEY = "astra_done_v1";
+    const done = JSON.parse(localStorage.getItem(KEY) || "{}");
 
-    const DEFAULT_STATE = {
-      mindset: "Chaque échange est une occasion de faire briller Astra Make-Up. Souris, ose partager ton coup de cœur produit et passe une journée lumineuse !",
-      tasks: [
-        { id: 1, text: "Publier 1 story ou 1 reel produit du jour", done: false },
-        { id: 2, text: "Envoyer 3 messages de suivi à mes clientes", done: false },
-        { id: 3, text: "Regarder la vidéo formation de la semaine", done: false },
-        { id: 4, text: "Partager 1 visuel de la banque photos", done: false }
-      ],
-      resources: [
-        { id: 101, title: "Vidéo de bienvenue Astra Make-Up", category: "Vidéos", url: "https://example.com" },
-        { id: 102, title: "Banque photos & visuels réseaux", category: "Photos", url: "https://example.com" },
-        { id: 103, title: "Module démarrage express", category: "Formations", url: "https://example.com" },
-        { id: 104, title: "Catalogue & tarifs PDF", category: "Documents", url: "https://example.com" }
-      ]
-    };
-
-    const CATEGORIES = ["Toutes", "Vidéos", "Photos", "Formations", "Documents"];
-    const CAT_ICONS = {
-      "Vidéos": "🎬",
-      "Photos": "📸",
-      "Formations": "🎓",
-      "Documents": "📄"
-    };
-
-    let activeCategory = "Toutes";
-    let state = loadState();
-
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
-        const parsed = JSON.parse(raw);
-        return {
-          mindset: typeof parsed.mindset === "string" ? parsed.mindset : DEFAULT_STATE.mindset,
-          tasks: Array.isArray(parsed.tasks) ? parsed.tasks : DEFAULT_STATE.tasks,
-          resources: Array.isArray(parsed.resources) ? parsed.resources : DEFAULT_STATE.resources
-        };
-      } catch (e) {
-        return JSON.parse(JSON.stringify(DEFAULT_STATE));
-      }
-    }
-
-    function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (e) {}
-    }
-
-    function showToast(msg) {
-      const el = document.getElementById("toast");
-      el.textContent = msg;
-      el.classList.add("show");
-      setTimeout(() => el.classList.remove("show"), 1800);
-    }
-
-    function formatToday() {
-      try {
-        return new Date().toLocaleDateString("fr-FR", {
-          weekday: "long",
-          day: "numeric",
-          month: "long",
-          year: "numeric"
-        });
-      } catch (e) {
-        return "";
-      }
-    }
-
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
+    document.getElementById("todayDate").textContent = new Date().toLocaleDateString("fr-FR", {
+      weekday: "long", day: "numeric", month: "long", year: "numeric"
+    });
 
     function switchTab(tab) {
       document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
       document.getElementById("tab-" + tab).classList.add("active");
-      document.querySelectorAll(".nav-btn").forEach(b => {
-        b.classList.toggle("active", b.dataset.tab === tab);
-      });
-      renderAll();
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
     }
 
-    function renderHome() {
-      document.getElementById("mindsetDisplay").textContent = state.mindset;
-
-      const total = state.tasks.length;
-      const done = state.tasks.filter(t => t.done).length;
-      const pct = total ? Math.round((done / total) * 100) : 0;
-
-      document.getElementById("progressCount").textContent = `${done} / ${total} terminée${done > 1 ? "s" : ""}`;
-      document.getElementById("progressPct").textContent = `${pct}%`;
-      document.getElementById("progressFill").style.width = `${pct}%`;
-
-      const list = document.getElementById("homeTaskList");
-      if (!total) {
-        list.innerHTML = `<div class="empty">Aucune tâche pour le moment. Ajoute-en dans Gérer.</div>`;
-      } else {
-        list.innerHTML = state.tasks.map(t => `
-          <div class="task-item ${t.done ? "done" : ""}" onclick="toggleTask(${t.id})">
-            <span class="task-check">${t.done ? "✓" : ""}</span>
-            <span class="task-text">${escapeHtml(t.text)}</span>
-          </div>
-        `).join("");
-      }
-
-      const recent = document.getElementById("recentResources");
-      const items = state.resources.slice(0, 3);
-      if (!items.length) {
-        recent.innerHTML = `<div class="empty">Aucune ressource ajoutée.</div>`;
-      } else {
-        recent.innerHTML = items.map(r => resourceCardHtml(r)).join("");
-      }
+    function renderTasks() {
+      document.getElementById("taskList").innerHTML = TASKS.map((t, i) => `
+        <div class="task-item ${done[i] ? "done" : ""}" onclick="toggleTask(${i})">
+          <span class="task-check">${done[i] ? "✓" : ""}</span>
+          <span class="task-text">${t}</span>
+        </div>
+      `).join("");
     }
+    function toggleTask(i) { done[i] = !done[i]; localStorage.setItem(KEY, JSON.stringify(done)); renderTasks(); }
 
-    function resourceCardHtml(r) {
-      const icon = CAT_ICONS[r.category] || "🔗";
-      return `
-        <a class="resource-item" href="${escapeHtml(r.url)}" target="_blank" rel="noopener noreferrer">
-          <div class="resource-info">
-            <div class="resource-icon">${icon}</div>
-            <div style="min-width:0;">
-              <div class="resource-title">${escapeHtml(r.title)}</div>
-              <div class="resource-cat">${escapeHtml(r.category)}</div>
-            </div>
-          </div>
-          <span class="resource-arrow">→</span>
+    function renderResources() {
+      const q = (document.getElementById("searchInput").value || "").toLowerCase();
+      const list = RESOURCES.filter(r => r.title.toLowerCase().includes(q) || r.cat.toLowerCase().includes(q));
+      document.getElementById("resourceList").innerHTML = list.map(r => `
+        <a class="resource-item" href="${r.url}" target="_blank" rel="noopener">
+          <div><div class="resource-title">${r.title}</div><div class="resource-cat">${r.cat}</div></div>
+          <span>→</span>
         </a>
-      `;
-    }
-
-    function renderCategories() {
-      document.getElementById("categoryChips").innerHTML = CATEGORIES.map(cat => `
-        <button class="chip ${activeCategory === cat ? "active" : ""}" onclick="setCategory('${cat}')">${cat}</button>
       `).join("");
     }
 
-    function setCategory(cat) {
-      activeCategory = cat;
-      renderCategories();
-      renderResources();
-    }
-
-    function renderResources() {
-      const query = (document.getElementById("searchInput").value || "").toLowerCase().trim();
-      const filtered = state.resources.filter(r => {
-        const matchCat = activeCategory === "Toutes" || r.category === activeCategory;
-        const matchQ = !query || r.title.toLowerCase().includes(query) || r.category.toLowerCase().includes(query);
-        return matchCat && matchQ;
-      });
-      const container = document.getElementById("resourceList");
-      if (!filtered.length) {
-        container.innerHTML = `<div class="empty">Aucune ressource trouvée.</div>`;
-      } else {
-        container.innerHTML = filtered.map(r => resourceCardHtml(r)).join("");
-      }
-    }
-
-    function renderManage() {
-      document.getElementById("mindsetInput").value = state.mindset;
-
-      const tList = document.getElementById("manageTaskList");
-      tList.innerHTML = state.tasks.length
-        ? state.tasks.map(t => `
-            <div class="manage-row">
-              <span>${escapeHtml(t.text)}</span>
-              <button class="btn-del" onclick="deleteTask(${t.id})">Supprimer</button>
-            </div>
-          `).join("")
-        : `<div class="empty">Aucune tâche enregistrée.</div>`;
-
-      const rList = document.getElementById("manageResourceList");
-      rList.innerHTML = state.resources.length
-        ? state.resources.map(r => `
-            <div class="manage-row">
-              <div style="min-width:0;">
-                <div style="font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(r.title)}</div>
-                <div style="font-size:11px; color:var(--muted);">${escapeHtml(r.category)}</div>
-              </div>
-              <button class="btn-del" onclick="deleteResource(${r.id})">Supprimer</button>
-            </div>
-          `).join("")
-        : `<div class="empty">Aucune ressource enregistrée.</div>`;
-    }
-
-    function toggleTask(id) {
-      state.tasks = state.tasks.map(t => t.id === id ? { ...t, done: !t.done } : t);
-      saveState();
-      renderHome();
-    }
-
-    function resetTasks() {
-      state.tasks = state.tasks.map(t => ({ ...t, done: false }));
-      saveState();
-      renderHome();
-      showToast("Liste réinitialisée");
-    }
-
-    function saveMindset() {
-      const val = document.getElementById("mindsetInput").value.trim();
-      if (!val) return showToast("Écris un message d'abord");
-      state.mindset = val;
-      saveState();
-      renderHome();
-      showToast("Mindset enregistré");
-    }
-
-    function addTask() {
-      const input = document.getElementById("newTaskInput");
-      const text = input.value.trim();
-      if (!text) return showToast("Entre une tâche");
-      state.tasks.push({ id: Date.now(), text, done: false });
-      input.value = "";
-      saveState();
-      renderAll();
-      showToast("Tâche ajoutée");
-    }
-
-    function deleteTask(id) {
-      state.tasks = state.tasks.filter(t => t.id !== id);
-      saveState();
-      renderAll();
-      showToast("Tâche supprimée");
-    }
-
-    function addResource() {
-      const titleEl = document.getElementById("resTitleInput");
-      const catEl = document.getElementById("resCatInput");
-      const urlEl = document.getElementById("resUrlInput");
-
-      const title = titleEl.value.trim();
-      const category = catEl.value;
-      const url = urlEl.value.trim();
-
-      if (!title || !url) return showToast("Remplis le titre et le lien");
-      state.resources.unshift({ id: Date.now(), title, category, url });
-      titleEl.value = "";
-      urlEl.value = "";
-      saveState();
-      renderAll();
-      showToast("Ressource ajoutée");
-    }
-
-    function deleteResource(id) {
-      state.resources = state.resources.filter(r => r.id !== id);
-      saveState();
-      renderAll();
-      showToast("Ressource supprimée");
-    }
-
-    function renderAll() {
-      renderHome();
-      renderCategories();
-      renderResources();
-      renderManage();
-    }
-
-    document.getElementById("todayDate").textContent = formatToday();
-    renderAll();
+    renderTasks();
+    renderResources();
   </script>
 </body>
 </html>
